@@ -24,7 +24,14 @@ trait HasPosition
     {
         static::addGlobalScope(new PositioningScope());
 
-        static::observe(new PositionObserver());
+        // Laravel 13 throws when observe() runs during boot, since it instantiates the model.
+        if (method_exists(static::class, 'whenBooted')) {
+            static::whenBooted(function () {
+                static::observe(new PositionObserver());
+            });
+        } else {
+            static::observe(new PositionObserver());
+        }
     }
 
     /**
