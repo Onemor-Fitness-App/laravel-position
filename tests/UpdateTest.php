@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 
 class UpdateTest extends TestCase
@@ -9,6 +10,7 @@ class UpdateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_updates_position_to_less_than_previous(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -25,6 +27,7 @@ class UpdateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_move_model_to_greater_than_previous(): void
     {
         $categories = CategoryFactory::new()->createMany(3);

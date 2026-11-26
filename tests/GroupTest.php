@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\BookFactory;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
@@ -11,6 +12,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_sets_positions_correctly_for_different_groups(): void
     {
         [$category, $anotherCategory] = CategoryFactory::new()->createMany(2);
@@ -32,6 +34,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_shift_positions_of_other_groups_on_create(): void
     {
         $category = CategoryFactory::new()->create();
@@ -51,6 +54,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_shift_positions_of_other_groups_on_update(): void
     {
         $category = CategoryFactory::new()->create();
@@ -75,6 +79,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_shift_positions_of_other_groups_on_delete(): void
     {
         $category = CategoryFactory::new()->create();
@@ -96,6 +101,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_syncs_positions_when_group_is_changed(): void
     {
         $category = CategoryFactory::new()->create();
@@ -120,6 +126,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_updates_group_along_with_position_correctly(): void
     {
         $category = CategoryFactory::new()->create();
@@ -150,6 +157,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_moves_model_at_start_of_sequence_of_another_group(): void
     {
         $category = CategoryFactory::new()->create();
@@ -180,6 +188,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_moves_model_at_end_of_sequence_of_another_group(): void
     {
         $category = CategoryFactory::new()->create();
@@ -210,6 +219,7 @@ class GroupTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_executes_3_queries_to_move_model_at_end_of_sequence_of_another_group(): void
     {
         $category = CategoryFactory::new()->create();

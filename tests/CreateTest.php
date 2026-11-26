@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_assigns_position_value_when_model_is_creating(): void
     {
         $category = CategoryFactory::new()->create();
@@ -20,6 +22,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_creates_model_at_end_of_sequence(): void
     {
         CategoryFactory::new()->createMany(2);
@@ -32,6 +35,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_executes_2_queries_to_create_model_at_end_of_sequence(): void
     {
         CategoryFactory::new()->createMany(2);
@@ -46,6 +50,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_override_position_value_if_it_is_set_already(): void
     {
         $category = CategoryFactory::new()
@@ -58,6 +63,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_model_in_middle_of_sequence(): void
     {
         $categories = CategoryFactory::new()->createMany(2);
@@ -74,6 +80,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_model_at_start_of_sequence(): void
     {
         $categories = CategoryFactory::new()->createMany(2);
@@ -90,6 +97,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_models_at_custom_start_position(): void
     {
         $categories = CategoryFactory::new()
@@ -104,6 +112,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_models_at_custom_start_position_in_reverse_order(): void
     {
         $categories = CategoryFactory::new()
@@ -118,6 +127,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_automatically_create_models_at_start_of_sequence(): void
     {
         $categories = CategoryFactory::new()
@@ -132,6 +142,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_model_at_pre_last_position(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -153,6 +164,7 @@ class CreateTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_models_with_negative_positions(): void
     {
         $categories = CategoryFactory::new()

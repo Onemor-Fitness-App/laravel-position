@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class OrderTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_order_models_by_position(): void
     {
         $category2 = CategoryFactory::new()
@@ -36,6 +38,7 @@ class OrderTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_order_models_by_reverse_position(): void
     {
         $category2 = CategoryFactory::new()
@@ -62,6 +65,7 @@ class OrderTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_be_ordered_by_position_by_default(): void
     {
         $category2 = CategoryFactory::new()
@@ -86,6 +90,7 @@ class OrderTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_is_not_ordered_by_position_by_default(): void
     {
         $category2 = CategoryFactory::new()

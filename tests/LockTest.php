@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class LockTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_locks_positions_on_create(): void
     {
         Category::query()->getConnection()->enableQueryLog();
@@ -29,6 +31,7 @@ class LockTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_locks_positions_on_delete(): void
     {
         $categories = CategoryFactory::new()->createMany(3);

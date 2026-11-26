@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class SwapTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_swap_models(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -23,6 +25,7 @@ class SwapTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_executes_only_2_queries_to_swap_models(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -37,6 +40,7 @@ class SwapTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_shifts_position_of_other_models(): void
     {
         $categories = CategoryFactory::new()->createMany(3);

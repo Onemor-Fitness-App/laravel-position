@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class ArrangeTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_arranges_models_by_keys(): void
     {
         $categories = CategoryFactory::new()->createMany(5);
@@ -32,6 +34,7 @@ class ArrangeTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_arranges_models_with_start_positions_by_keys(): void
     {
         $startPosition = 5;

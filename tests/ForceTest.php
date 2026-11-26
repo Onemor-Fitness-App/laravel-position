@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 use Nevadskiy\Position\Tests\App\Models\Category;
 
@@ -10,6 +11,7 @@ class ForceTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_forces_position(): void
     {
         Category::forcePosition(0);

@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Carbon\Carbon;
 use Nevadskiy\Position\PositioningScope;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
@@ -12,6 +13,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_move_model_to_decrease_position(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -26,6 +28,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_move_model_to_increase_position(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -40,6 +43,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_move_model_to_the_same_position(): void
     {
         $category = CategoryFactory::new()->position(3)->create();
@@ -55,6 +59,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_move_to_end_using_negative_position(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -69,6 +74,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_move_to_new_position_using_negative_position(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -83,6 +89,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_create_single_model_with_negative_position(): void
     {
         $category = new Category();
@@ -95,6 +102,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_shift_other_models_with_preserving_timestamps(): void
     {
         Carbon::setTestNow($yesterday = now()->subDay()->startOfSecond());
@@ -122,6 +130,7 @@ class MoveTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_can_shift_other_models_without_preserving_timestamps(): void
     {
         Carbon::setTestNow($yesterday = now()->subDay()->startOfSecond());

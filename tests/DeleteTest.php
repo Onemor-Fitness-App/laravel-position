@@ -2,6 +2,7 @@
 
 namespace Nevadskiy\Position\Tests;
 
+use PHPUnit\Framework\Attributes\Test;
 use Nevadskiy\Position\Tests\App\Factories\CategoryFactory;
 
 class DeleteTest extends TestCase
@@ -9,6 +10,7 @@ class DeleteTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_updates_position_values_on_another_model_delete(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
@@ -24,6 +26,7 @@ class DeleteTest extends TestCase
     /**
      * @test
      */
+    #[Test]
     public function it_does_not_update_positions_when_last_record_is_deleted(): void
     {
         $categories = CategoryFactory::new()->createMany(3);
